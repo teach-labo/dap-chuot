@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Spelling Mole Adventure</title>
+<title>Đập Chuột Đánh Vần</title>
 <meta name="description" content="A fun whack-a-mole spelling game for kids: whack the mole holding the missing letter!">
 <meta name="theme-color" content="#fff1f8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='34' r='24' fill='%238a5a3c'/%3E%3Cellipse cx='32' cy='42' rx='12' ry='9' fill='%23ecd0ac'/%3E%3Ccircle cx='24' cy='30' r='4' fill='%23fff'/%3E%3Ccircle cx='40' cy='30' r='4' fill='%23fff'/%3E%3Ccircle cx='24' cy='31' r='2' fill='%231d1d2b'/%3E%3Ccircle cx='40' cy='31' r='2' fill='%231d1d2b'/%3E%3Cellipse cx='32' cy='38' rx='5' ry='3.5' fill='%233e2415'/%3E%3C/svg%3E">
@@ -101,7 +101,7 @@ section{flex:1;min-height:0;width:100%;max-width:1400px;padding:14px 28px 22px;d
 </main>
 <section><div id="gridContainer"></div></section>
 <div id="gameModal"><div class="panel">
- <h2 id="modalTitle">Mole Spelling</h2>
+ <h2 id="modalTitle">Đập Chuột Đánh Vần</h2>
  <p id="modalDesc">Whack the mole with the missing letter!</p>
  <div id="finalStats" class="hidden">
   <div><span>Score</span><b id="modalScore">0</b></div>
@@ -534,7 +534,7 @@ function quitGame(){
  clearInterval(fxTimer); Object.keys(fx).forEach(k=>fx[k]=0); renderFx();
  hideAll();
  if('speechSynthesis' in window) speechSynthesis.cancel();
- $("modalTitle").textContent="Mole Spelling";
+ $("modalTitle").textContent="Đập Chuột Đánh Vần";
  $("modalDesc").textContent="Whack the mole with the missing letter!";
  $("finalStats").classList.add("hidden");
  showBest();
