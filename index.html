@@ -1,20 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Đập Chuột Đánh Vần</title>
-<meta name="description" content="A fun whack-a-mole spelling game for kids: whack the mole holding the missing letter!">
+<meta name="description" content="Trò chơi đập chuột đánh vần cho bé: đập chú chuột cầm chữ cái còn thiếu!">
 <meta name="theme-color" content="#fff1f8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='34' r='24' fill='%238a5a3c'/%3E%3Cellipse cx='32' cy='42' rx='12' ry='9' fill='%23ecd0ac'/%3E%3Ccircle cx='24' cy='30' r='4' fill='%23fff'/%3E%3Ccircle cx='40' cy='30' r='4' fill='%23fff'/%3E%3Ccircle cx='24' cy='31' r='2' fill='%231d1d2b'/%3E%3Ccircle cx='40' cy='31' r='2' fill='%231d1d2b'/%3E%3Cellipse cx='32' cy='38' rx='5' ry='3.5' fill='%233e2415'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&subset=vietnamese&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#4a3b5c;--ac:#ff7eb6;--ac2:#b794f6;--gold:#ffc46b;--mut:#9a8aa8;--line:#f3d9ea;--card:#fffafd}
 *{box-sizing:border-box;margin:0;user-select:none;-webkit-user-select:none}
 html,body{height:100%}
-body{font-family:'Fredoka',system-ui,sans-serif;color:var(--ink);
+body{font-family:'Fredoka','Be Vietnam Pro','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:var(--ink);
  background:
   radial-gradient(circle at 12% 18%,#ffd6ea88 0 90px,transparent 91px),
   radial-gradient(circle at 88% 12%,#d9ccff88 0 110px,transparent 111px),
@@ -37,7 +37,7 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 #targetCard{position:relative;width:calc(100% - 48px);max-width:720px;background:var(--card);border:3px solid #fff;box-shadow:0 4px 0 #f3d9ea;border-radius:28px;padding:8px 24px;display:flex;align-items:center;justify-content:center;gap:16px}
 #hintEmoji{flex:none;width:64px;height:64px;background:#fdeef6;border:0;border-radius:50%;padding:9px}
 #hintEmoji svg{width:100%;height:100%}
-#wordDisplay{font-size:2.6rem;font-weight:700;letter-spacing:.2em;line-height:1.2;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+#wordDisplay{font-size:2.6rem;font-weight:700;letter-spacing:.2em;line-height:1.35;padding:.05em 0;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
 section{flex:1;min-height:0;width:100%;max-width:1400px;padding:14px 28px 22px;display:flex;align-items:stretch}
 #gridContainer{display:grid;grid-template-columns:repeat(var(--c,5),minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:12px;width:100%;min-height:0}
 .hole-container{container-type:size;position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;width:100%;height:100%;border-radius:28px}
@@ -66,7 +66,7 @@ section{flex:1;min-height:0;width:100%;max-width:1400px;padding:14px 28px 22px;d
 .animate-shake{animation:shake .4s ease-in-out}
 #gameModal{position:fixed;inset:0;z-index:50;background:#4a3b5c66;backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px}
 .panel{background:var(--card);border:5px solid #fff;box-shadow:0 8px 0 #f3d9ea,0 24px 50px #b794f655;border-radius:36px;padding:22px 26px;width:100%;max-width:420px;text-align:center;max-height:96dvh;overflow:auto}
-#modalTitle{font-size:1.6rem;font-weight:700;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+#modalTitle{font-size:1.6rem;font-weight:700;line-height:1.5;padding:.12em 0 .05em;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
 #modalDesc{font-size:.9rem;color:var(--mut);margin:2px 0 10px}
 #finalStats{display:flex;justify-content:space-around;background:linear-gradient(135deg,#ffe8f3,#ece4ff);border-radius:22px;padding:8px;margin-bottom:10px}
 #finalStats div{display:flex;flex-direction:column;font-size:.75rem;color:var(--mut)}
@@ -90,7 +90,7 @@ section{flex:1;min-height:0;width:100%;max-width:1400px;padding:14px 28px 22px;d
 <body>
 <header class="bar">
  <div class="stat"><i data-ic="star"></i><span id="score">0</span><span id="comboBadge" class="combo hidden"><i data-ic="fire"></i><span id="comboCount">2</span> <span id="comboMult">x1</span></span></div>
- <div style="display:flex;gap:8px;align-items:center"><div class="stat"><i data-ic="clock"></i><span id="timer">30</span>s</div><button id="soundToggle" class="icon-btn" onclick="toggleSound()" title="Sound"><span id="soundIcon"><i data-ic="volOn"></i></span><span id="soundLabel" class="sr">Sound ON</span></button><button id="quitBtn" class="icon-btn" onclick="quitGame()" title="Quit"><i data-ic="exit"></i></button></div>
+ <div style="display:flex;gap:8px;align-items:center"><div class="stat"><i data-ic="clock"></i><span id="timer">30</span>s</div><button id="soundToggle" class="icon-btn" onclick="toggleSound()" title="Âm thanh"><span id="soundIcon"><i data-ic="volOn"></i></span><span id="soundLabel" class="sr">Âm thanh bật</span></button><button id="quitBtn" class="icon-btn" onclick="quitGame()" title="Thoát"><i data-ic="exit"></i></button></div>
 </header>
 <div id="effects"></div>
 <main id="targetCard">
@@ -102,18 +102,18 @@ section{flex:1;min-height:0;width:100%;max-width:1400px;padding:14px 28px 22px;d
 <section><div id="gridContainer"></div></section>
 <div id="gameModal"><div class="panel">
  <h2 id="modalTitle">Đập Chuột Đánh Vần</h2>
- <p id="modalDesc">Whack the mole with the missing letter!</p>
+ <p id="modalDesc">Đập chú chuột cầm chữ cái còn thiếu nhé!</p>
  <div id="finalStats" class="hidden">
-  <div><span>Score</span><b id="modalScore">0</b></div>
-  <div><span>Words</span><b id="modalWords">0</b></div>
-  <div><span>Accuracy</span><b id="modalAccuracy">100%</b></div>
+  <div><span>Điểm</span><b id="modalScore">0</b></div>
+  <div><span>Số từ</span><b id="modalWords">0</b></div>
+  <div><span>Chính xác</span><b id="modalAccuracy">100%</b></div>
  </div>
- <input id="playerName" maxlength="14" autocomplete="off" placeholder="Your name">
- <div class="modes"><button class="mode-btn" data-l="easy">Easy 3×3</button><button class="mode-btn" data-l="medium">Medium 3×4</button><button class="mode-btn" data-l="hard">Hard 3×5</button></div>
+ <input id="playerName" maxlength="14" autocomplete="off" placeholder="Tên của bạn">
+ <div class="modes"><button class="mode-btn" data-l="easy">Dễ 3×3</button><button class="mode-btn" data-l="medium">Vừa 3×4</button><button class="mode-btn" data-l="hard">Khó 3×5</button></div>
  <div class="modes"><button class="mode-btn" data-t="30">30s</button><button class="mode-btn" data-t="45">45s</button><button class="mode-btn" data-t="60">60s</button></div>
  <ol id="board"></ol>
- <p class="muted"><span class="lg"><i data-ic="star"></i>x2 points</span><span class="lg"><i data-ic="snow"></i>freeze</span><span class="lg"><i data-ic="turtle"></i>slow</span><span class="lg"><i data-ic="bat"></i>-10, fast</span></p>
- <button class="play" onclick="startGame()">PLAY</button>
+ <p class="muted"><span class="lg"><i data-ic="star"></i>x2 điểm</span><span class="lg"><i data-ic="snow"></i>đóng băng</span><span class="lg"><i data-ic="turtle"></i>chậm lại</span><span class="lg"><i data-ic="bat"></i>-10, nhanh hơn</span></p>
+ <button class="play" onclick="startGame()">CHƠI</button>
 </div></div>
 <div id="frostFx" style="opacity:0;transition:opacity .3s;box-shadow:inset 0 0 90px 24px rgba(125,211,252,.85);background:radial-gradient(circle,rgba(186,230,253,0) 45%,rgba(125,211,252,.35) 100%)"></div>
 <canvas id="particleCanvas"></canvas>
@@ -236,7 +236,7 @@ function toggleSound(){
  soundOn=!soundOn;
  if(!soundOn && 'speechSynthesis' in window) speechSynthesis.cancel();
  document.getElementById('soundIcon').innerHTML = ic(soundOn?'volOn':'volOff');
- document.getElementById('soundLabel').textContent = soundOn?'Sound ON':'Muted';
+ document.getElementById('soundLabel').textContent = soundOn?'Âm thanh bật':'Đã tắt âm';
 }
 // Prefer the most natural-sounding English voice the device offers.
 let bestVoice=null;
@@ -315,7 +315,7 @@ function getBoard(){try{const a=JSON.parse(lsGet(boardKey()));return Array.isArr
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function showBest(hi){   // hi = row of the game just played, to highlight
  const b=getBoard(), medals=[ic("m1"),ic("m2"),ic("m3"),"4.","5."];
- $("board").innerHTML=b.length?b.map((e,i)=>`<li class="row${i===hi?" hi":""}"><span>${medals[i]} ${esc(e.name)}</span><span>${e.score}</span></li>`).join(""):`<li class="empty">No scores yet for ${duration}s · ${level}</li>`;
+ $("board").innerHTML=b.length?b.map((e,i)=>`<li class="row${i===hi?" hi":""}"><span>${medals[i]} ${esc(e.name)}</span><span>${e.score}</span></li>`).join(""):`<li class="empty">Chưa có điểm ở chế độ ${duration} giây · ${({easy:"Dễ",medium:"Vừa",hard:"Khó"})[level]}</li>`;
 }
 function setMode(t){
  duration=t;
@@ -335,7 +335,7 @@ setMode([30,45,60].includes(savedMode)?savedMode:30);
 setLevel(LEVELS[lsGet("moleLevel")]?lsGet("moleLevel"):"easy");
 
 function startGame(){
- playerName=($("playerName").value||"").trim()||"Player";
+ playerName=($("playerName").value||"").trim()||"Người chơi";
  lsSet("moleName",playerName);
  $("gameModal").classList.add("hidden");
  score=0; timeLeft=duration; combo=0; locked=false;
@@ -387,20 +387,20 @@ function speedFactor(){const n=Date.now(); return (n<fx.slow?1.6:1)*(n<fx.fast?.
 function comboMult(){return Math.min(3,1+Math.floor(combo/3)*.5);}   // x1 → x1.5 (3) → x2 (6) → … max x3 (12)
 function renderFx(){
  const n=Date.now();
- const L=[['freeze',ic('snow')+' FROZEN','#bae6fd','#075985'],['slow',ic('turtle')+' SLOW','#bbf7d0','#166534'],['fast',ic('bolt')+' FAST','#ddd6fe','#5b21b6'],['x2',ic('star')+' x2','#fde68a','#92400e']];
+ const L=[['freeze',ic('snow')+' ĐÓNG BĂNG','#bae6fd','#075985'],['slow',ic('turtle')+' CHẬM','#bbf7d0','#166534'],['fast',ic('bolt')+' NHANH','#ddd6fe','#5b21b6'],['x2',ic('star')+' x2','#fde68a','#92400e']];
  $('effects').innerHTML=L.filter(e=>n<fx[e[0]]).map(e=>`<span style='background:${e[2]};color:${e[3]}' class='chip'>${e[1]} ${Math.ceil((fx[e[0]]-n)/1000)}s</span>`).join('');
  $('frostFx').style.opacity=n<fx.freeze?1:0;
 }
 function hitSpecial(kind,x,y){
  const s=SPECIALS[kind], n=Date.now();
  spawnParticles(x,y,s.color);
- if(kind==='super'){fx.x2=n+8000; floatText(ic('star')+' x2 points!',x,y,s.color); beep(660,1320,.3,'sine',.25);}
- else if(kind==='freeze'){fx.freeze=n+5000; floatText(ic('snow')+' Time frozen!',x,y,s.color); beep(900,500,.35,'sine',.2);}
- else if(kind==='slow'){fx.slow=n+8000; fx.fast=0; floatText(ic('turtle')+' Slow-mo!',x,y,s.color); beep(300,200,.3,'sine',.2);}
+ if(kind==='super'){fx.x2=n+8000; floatText(ic('star')+' x2 điểm!',x,y,s.color); beep(660,1320,.3,'sine',.25);}
+ else if(kind==='freeze'){fx.freeze=n+5000; floatText(ic('snow')+' Đóng băng thời gian!',x,y,s.color); beep(900,500,.35,'sine',.2);}
+ else if(kind==='slow'){fx.slow=n+8000; fx.fast=0; floatText(ic('turtle')+' Chậm lại!',x,y,s.color); beep(300,200,.3,'sine',.2);}
  else{
   fx.fast=n+6000; fx.slow=0; combo=0; $('comboBadge').classList.add('hidden');
   score=Math.max(0,score-10); $('score').textContent=score; totalHits++;
-  floatText(ic('bat')+' -10, fast!',x,y,s.color); beep(200,90,.35,'sawtooth',.2);
+  floatText(ic('bat')+' -10, nhanh hơn!',x,y,s.color); beep(200,90,.35,'sawtooth',.2);
   const c=$('targetCard'); c.classList.add('animate-shake'); setTimeout(()=>c.classList.remove('animate-shake'),400);
  }
  renderFx();
@@ -461,7 +461,7 @@ function bindHoles(){holes.forEach((hole,i)=>{
    floatText(`+${pts} ${ic('sparkle')}`,x,y,"#16a34a"); spawnParticles(x,y,"#ffb3d4");
    $("comboCount").textContent=combo; $("comboMult").textContent="x"+mult;
    if(combo>=2) $("comboBadge").classList.remove("hidden");
-   if(combo%3===0) floatText(ic("fire")+" COMBO x"+mult+"!",x,y-34,"#f76707");
+   if(combo%3===0) floatText(ic("fire")+" LIÊN TIẾP x"+mult+"!",x,y-34,"#f76707");
    // Show the completed word and read it NOW (only after a correct answer), then move on.
    locked=true;
    const w=cur();
@@ -525,7 +525,7 @@ function quitGame(){
   quitArm=Date.now()+2500; qb.classList.add("arm");
   setTimeout(()=>qb.classList.remove("arm"),2500);
   const r=qb.getBoundingClientRect();
-  floatText("Tap again to quit",Math.max(8,r.left-110),r.bottom+6,"#ff7eb6");
+  floatText("Chạm lần nữa để thoát",Math.max(8,r.left-110),r.bottom+6,"#ff7eb6");
   return;
  }
  quitArm=0; qb.classList.remove("arm");
@@ -535,7 +535,7 @@ function quitGame(){
  hideAll();
  if('speechSynthesis' in window) speechSynthesis.cancel();
  $("modalTitle").textContent="Đập Chuột Đánh Vần";
- $("modalDesc").textContent="Whack the mole with the missing letter!";
+ $("modalDesc").textContent="Đập chú chuột cầm chữ cái còn thiếu nhé!";
  $("finalStats").classList.add("hidden");
  showBest();
  $("gameModal").classList.remove("hidden");
@@ -560,8 +560,8 @@ function endGame(){
   lsSet(boardKey(),JSON.stringify(board));
  }
  showBest(rank);
- $("modalTitle").textContent=(score>=Math.round(80*duration/30)?"SUPER AMAZING":"TIME’S UP")+", "+playerName+"!";
- $("modalDesc").textContent=(rank===0?"New record for "+duration+"s! ":rank>0?"You’re #"+(rank+1)+" on the board! ":"")+"Here is your spelling performance:";
+ $("modalTitle").textContent=(score>=Math.round(80*duration/30)?"SIÊU XUẤT SẮC":"HẾT GIỜ")+", "+playerName+"!";
+ $("modalDesc").textContent=(rank===0?"Kỷ lục mới ở chế độ "+duration+" giây! ":rank>0?"Bạn đứng hạng "+(rank+1)+" trên bảng! ":"")+"Kết quả đánh vần của bạn:";
  $("modalScore").textContent=score; $("modalWords").textContent=correctHits; $("modalAccuracy").textContent=acc+"%";
  $("finalStats").classList.remove("hidden");
  $("gameModal").classList.remove("hidden");
